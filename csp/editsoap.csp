@@ -1,0 +1,80 @@
+<html>
+<head>
+<title>Edit Profile (SOAP)</title>
+</head>
+<body>
+ <h1>Edit Environment Profile (SOAP)</h1>
+<script language="Cache" runat="SERVER">
+ If ($Data(%request.Data("SAVE",1))) {
+    Set prof = ##class(LightingService.EnvironmentProfile).%New()
+    Set prof.Name = $Get(%request.Data("NAME",1))
+    Set prof.ProfileCode = $Get(%request.Data("CODE",1))
+    Set prof.AmbientColor = $Get(%request.Data("COLOR",1))
+    Set prof.AmbientIntensity = +$Get(%request.Data("INTENSITY",1))
+    Set client = ##class(LightingService.LightingServiceSoap).%New()
+
+    If $Data(%request.Data("objid",1)) {
+       Try {
+          Set resp = client.UpdateProfile(%request.Data("objid",1), prof)
+          &html<Profile #(%request.Data("objid",1))# updated via SOAP. Return to <a href="/csp/user/lighting/index.csp">Direct DB list</a> or <a href="/csp/user/lighting/profiles_soap.csp">SOAP list</a>>
+       } Catch {
+          If $ZERROR["<ZSOAP>" { Write $System.Status.GetErrorText(%objlasterror) }
+          Else { Write $$$ERROR($$$CacheError, $ZERROR) }
+          &html<<br/>Return to <a href="/csp/user/lighting/index.csp">list</a>>
+       }
+    } Else {
+       Try {
+          Set resp = client.CreateProfile(prof)
+          &html<Profile created via SOAP. Return to <a href="/csp/user/lighting/index.csp">Direct DB list</a> or <a href="/csp/user/lighting/profiles_soap.csp">SOAP list</a>>
+       } Catch {
+          If $ZERROR["<ZSOAP>" { Write $System.Status.GetErrorText(%objlasterror) }
+          Else { Write $$$ERROR($$$CacheError, $ZERROR) }
+          &html<<br/>Return to <a href="/csp/user/lighting/index.csp">list</a>>
+       }
+    }
+    Quit
+ }
+
+ If ($Data(%request.Data("DELETE",1))) {
+    Set $ZERROR = ""
+    Set client = ##class(LightingService.LightingServiceSoap).%New()
+    Try {
+       Set resp = client.DeleteProfile(%request.Data("objid",1))
+       &html<Profile #(%request.Data("objid",1))# deleted via SOAP. Return to <a href="/csp/user/lighting/index.csp">Direct DB list</a> or <a href="/csp/user/lighting/profiles_soap.csp">SOAP list</a>>
+    } Catch {
+       If $ZERROR["<ZSOAP>" { Write $System.Status.GetErrorText(%objlasterror) }
+       Else { Write $$$ERROR($$$CacheError, $ZERROR) }
+       &html<<br/>Return to <a href="/csp/user/lighting/index.csp">list</a>>
+    }
+    Quit
+ }
+
+ If $Data(%request.Data("objid",1)) {
+    Set client = ##class(LightingService.LightingServiceSoap).%New()
+    Try {
+       Set resp = client.GetProfile(%request.Data("objid",1))
+    } Catch {
+       If $ZERROR["<ZSOAP>" { Write $System.Status.GetErrorText(%objlasterror), ! }
+       Else { Write $$$ERROR($$$CacheError, $ZERROR), ! }
+       Set resp = ##class(LightingService.EnvironmentProfile).%New()
+    }
+ } Else {
+    Set resp = ##class(LightingService.EnvironmentProfile).%New()
+ }
+</script>
+ <form method="POST">
+<br/>Name:
+<input type="TEXT" name="NAME" value="#(..EscapeHTML(resp.Name))#">
+<br/><br/>ProfileCode (ENV-NNN):
+<input type="TEXT" name="CODE" value="#(..EscapeHTML(resp.ProfileCode))#">
+<br/><br/>AmbientColor:
+<input type="TEXT" name="COLOR" value="#(..EscapeHTML(resp.AmbientColor))#">
+<br/><br/>AmbientIntensity:
+<input type="TEXT" name="INTENSITY" value="#(..EscapeHTML(resp.AmbientIntensity))#">
+<br/><br/>
+<input type="SUBMIT" name="SAVE" value="SAVE">
+<input type="SUBMIT" name="DELETE" value="DELETE">
+</form>
+<a href="/csp/user/lighting/index.csp">Cancel</a>
+</body>
+</html>

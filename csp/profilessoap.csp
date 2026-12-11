@@ -1,0 +1,32 @@
+<html>
+<head>
+<title>Profiles (SOAP)</title>
+</head>
+<body>
+   <h1>Environment Profiles (SOAP Client)</h1>
+   <table border="1">
+     <tr>
+       <th>ID</th><th>Code</th><th>Name</th><th>Color</th><th>Intensity</th>
+     </tr>
+   <script language="cache" runat="server">
+     Set client = ##class(LightingService.LightingServiceSoap).%New()
+     Set resp = client.GetProfiles()
+     Set key = ""
+     For {
+         Set prof = resp.GetNext(.key)
+         Quit:key=""
+         &html<<tr>
+           <td><a href="/csp/user/lighting/edit_soap.csp?objid=#(key)#">#(key)#</a></td>
+           <td>#(prof.ProfileCode)#</td>
+           <td>#(prof.Name)#</td>
+           <td>#(prof.AmbientColor)#</td>
+           <td>#(prof.AmbientIntensity)#</td>
+         </tr>>
+     }
+   </script>
+   </table>
+   <br/>
+   <a href="/csp/user/lighting/edit_soap.csp">Create new</a> |
+   <a href="/csp/user/lighting/index.csp">Back to Direct DB table</a>
+</body>
+</html>

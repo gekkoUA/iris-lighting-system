@@ -1,0 +1,26 @@
+Підключення до контейнера IRIS
+
+docker exec -it my-iris iris session IRIS -U USER
+
+Компіляція всього пакета Lighting
+
+Do $System.OBJ.CompilePackage("Lighting","ck")
+
+Генерація тестових даних (%Populate) для всіх класів
+
+Do ##class(Lighting.EnvironmentProfile).Populate(3, 1)
+Do ##class(Lighting.Shader).Populate(3, 1)
+Do ##class(Lighting.Scene).Populate(3, 1)
+Do ##class(Lighting.DirectionalLight).Populate(3, 1)
+Do ##class(Lighting.PointLight).Populate(3, 1)
+Do ##class(Lighting.SpotLight).Populate(3, 1)
+
+Перевірка згенерованих даних, методів code/expression та Calculated
+
+Do ##class(Lighting.Demo).Show()
+
+Підготовка та запуск Unit-тестів
+
+Set ^UnitTestRoot = "/tmp/UnitTests"
+Do $System.OBJ.Export("Lighting.Tests.CLS", "/tmp/UnitTests/LightingSuite/Tests.xml")
+Do ##class(%UnitTest.Manager).RunTest("LightingSuite:Lighting.Tests", "/noload/norecursive/nodelete")

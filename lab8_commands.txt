@@ -1,0 +1,40 @@
+Копіювання CSP-сторінок у контейнер IRIS
+docker exec my-iris mkdir -p /usr/irissys/csp/user/lighting
+docker cp ./csp/. my-iris:/usr/irissys/csp/user/lighting/
+
+Підключення до терміналу IRIS
+docker exec -it my-iris iris session IRIS -U USER
+
+Компіляція пакетів Lighting та LightingService
+Do $System.OBJ.CompilePackage("Lighting","ck")
+Do $System.OBJ.CompilePackage("LightingService","ck")
+Do $System.CSP.LoadPageDir("/csp/user/lighting/","ck")
+
+Налаштування веб-застосунку /LightingRest та дозволів SOAP/CSP
+ZN "%SYS"
+Set props("NameSpace") = "USER"
+Set props("DispatchClass") = "Lighting.RESTBroker"
+Set props("AutheEnabled") = 64
+Set props("Enabled") = 1
+Do ##class(Security.Applications).Create("/LightingRest", .props)
+Set userProps("AutheEnabled") = 64
+Do ##class(Security.Applications).Modify("/csp/user", .userProps)
+Set ^SYS("Security","CSP","AllowClass","/csp/user/","%SOAP.WebServiceInfo") = 1
+Set ^SYS("Security","CSP","AllowClass","/csp/user/","%SOAP.WebServiceInvoke") = 1
+ZN "USER"
+
+Перевірка SOAP-клієнта в терміналі
+Do ##class(LightingService.CallMethods).CallAll()
+
+Перевірка REST-клієнта в терміналі
+Write ##class(Lighting.RESTClient).GetProfiles().%ToJSON(), !
+
+Посилання для відкриття в браузері
+http://localhost:52773/csp/user/lighting/index.csp
+
+Опис SOAP-сервісу та WSDL
+http://localhost:52773/csp/user/Lighting.SOAPService.cls
+http://localhost:52773/csp/user/Lighting.SOAPService.cls?WSDL
+
+Пряма перевірка REST GET
+http://localhost:52773/LightingRest/profiles

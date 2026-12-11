@@ -1,0 +1,7 @@
+{
+    "objectscript.conn": {
+        "server": "myiris",
+        "ns": "USER",
+        "active": true
+    }
+}

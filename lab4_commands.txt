@@ -1,0 +1,22 @@
+Підключення до контейнера IRIS
+
+docker exec -it my-iris iris session IRIS -U USER
+
+Компіляція всього пакета Lighting
+
+Do $System.OBJ.CompilePackage("Lighting","ck")
+
+Створення об'єктів та заповнення бази
+
+Do ##class(Lighting.Demo).Init()
+
+Перевірка виводу всіх властивостей, зв'язків та Calculated-полів
+
+Do ##class(Lighting.Demo).Show()
+
+Перевірка фізичного збереження у глобалах
+
+ZWrite ^Lighting.EnvironmentProfileD
+ZWrite ^Lighting.ShaderD
+ZWrite ^Lighting.SceneD
+ZWrite ^Lighting.LightSourceD

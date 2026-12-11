@@ -1,0 +1,31 @@
+<html>
+<head>
+<title>Profiles (REST)</title>
+</head>
+<body>
+   <h1>Environment Profiles (REST Client)</h1>
+   <table border="1">
+     <tr>
+       <th>ID</th><th>Code</th><th>Name</th><th>Color</th><th>Intensity</th>
+     </tr>
+   <script language="cache" runat="server">
+     Set resp = ##class(Lighting.RESTClient).GetProfiles()
+     If $IsObject(resp) {
+         For i = 0:1:resp.%Size()-1 {
+             Set prof = resp.%Get(i)
+             &html<<tr>
+               <td><a href="/csp/user/lighting/edit_rest.csp?objid=#(prof.ID)#">#(prof.ID)#</a></td>
+               <td>#(prof.ProfileCode)#</td>
+               <td>#(prof.Name)#</td>
+               <td>#(prof.AmbientColor)#</td>
+               <td>#(prof.AmbientIntensity)#</td>
+             </tr>>
+         }
+     }
+   </script>
+   </table>
+   <br/>
+   <a href="/csp/user/lighting/edit_rest.csp">Create new</a> |
+   <a href="/csp/user/lighting/index.csp">Back to Direct DB table</a>
+</body>
+</html>

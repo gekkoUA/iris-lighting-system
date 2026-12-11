@@ -1,0 +1,40 @@
+<html>
+<head>
+<title>Environment Profiles (Direct DB)</title>
+</head>
+<body>
+   <h1>Environment Profiles (Direct DB Access)</h1>
+
+   <csp:query name="query" classname="Lighting.EnvironmentProfile" queryname="GetProfilesByIntensity" P1="0">
+
+   <table border="1">
+     <tr>
+       <th>ID</th>
+       <th>Code</th>
+       <th>Name</th>
+       <th>AmbientColor</th>
+       <th>AmbientIntensity</th>
+       <th>REST Service</th>
+       <th>SOAP Service</th>
+     </tr>
+     <csp:while condition="query.Next()">
+       <tr>
+         <td>#(query.Data("ID"))#</td>
+         <td>#(query.Data("ProfileCode"))#</td>
+         <td>#(query.Data("Name"))#</td>
+         <td>#(query.Data("AmbientColor"))#</td>
+         <td>#(query.Data("AmbientIntensity"))#</td>
+         <td><a href="/csp/user/lighting/edit_rest.csp?objid=#(query.Data("ID"))#">Edit / Delete (REST)</a></td>
+         <td><a href="/csp/user/lighting/edit_soap.csp?objid=#(query.Data("ID"))#">Edit / Delete (SOAP)</a></td>
+       </tr>
+     </csp:while>
+   </table>
+
+   <br/>
+   <a href="/csp/user/lighting/edit_rest.csp"><button type="button">Create new via REST</button></a>
+   <a href="/csp/user/lighting/edit_soap.csp"><button type="button">Create new via SOAP</button></a>
+   <br/><br/>
+   <a href="/csp/user/lighting/profiles_rest.csp">Open REST list page</a> |
+   <a href="/csp/user/lighting/profiles_soap.csp">Open SOAP list page</a>
+</body>
+</html>

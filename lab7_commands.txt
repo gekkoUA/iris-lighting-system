@@ -1,0 +1,11 @@
+Підключення до контейнера IRIS
+docker exec -it my-iris iris session IRIS -U USER
+
+Компіляція класу DocDBDemo
+Do $System.OBJ.Compile("Lighting.DocDBDemo","ck")
+
+Створення колекцій та по 4 документи в кожній
+Do ##class(Lighting.DocDBDemo).Init()
+
+Виведення всіх документів з усіх колекцій
+Do ##class(Lighting.DocDBDemo).ShowAll()

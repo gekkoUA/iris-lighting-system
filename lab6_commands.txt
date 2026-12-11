@@ -1,0 +1,21 @@
+Підключення до контейнера IRIS
+
+docker exec -it my-iris iris session IRIS -U USER
+
+Компіляція всього пакета Lighting
+
+Do $System.OBJ.CompilePackage("Lighting","ck")
+
+Перевірка, що в базі є дані
+
+Do ##class(Lighting.Demo).Init()
+
+Запуск повної демонстрації
+
+Do ##class(Lighting.SQLDemo).RunAll()
+
+Окрема перевірка будь-якого %SQLQuery з параметром через %ResultSet
+
+Do ##class(%ResultSet).RunQuery("Lighting.EnvironmentProfile","GetProfilesByIntensity",0.5)
+Do ##class(%ResultSet).RunQuery("Lighting.Scene","GetScenesWithDetails")
+Do ##class(%ResultSet).RunQuery("Lighting.SpotLight","GetSpotLightsByAngle",30)
